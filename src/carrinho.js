@@ -100,14 +100,14 @@ let aumentar = (id)=>{
 }
 let diminuir=(id)=>{
 
-console.log()
+
     let itemSelecionado = id;
-    let itemNoCarrinho = carrinho.find((x) => x.id === itemSelecionado.id);
-    if (!itemNoCarrinho || itemNoCarrinho.item === 0) return;
-    itemNoCarrinho.item -= 1;
-    carrinho = carrinho.filter((x) => x.item !== 0);
-    gerarItensCarrinho();
-    atualizarItemCarrinho(itemSelecionado.id);
+    let itemNoCarrinho = carrinho.find((item) => item.id === itemSelecionado);
+    if (!itemNoCarrinho || itemNoCarrinho.quantidade === 0) return;
+    itemNoCarrinho.quantidade -= 1;
+    carrinho = carrinho.filter((item) => item.quantidade !== 0);
+     geraItensCarrinho();
+   atualizarItencarrinho(itemSelecionado);
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
 
 }
@@ -119,6 +119,13 @@ atualizarIconeCarrinho();
 calcularTotal();
 
 }
+let removerItem = (id) => {
+    carrinho = carrinho.filter((x) => x.id !== id);
+    atualizarIconeCarrinho();
+    gerarItensCarrinho();
+    calcularTotal();
+    localStorage.setItem("carrinho", JSON.stringify(carrinho));
+};
 
 let calcularTotal = ()=> {
     if(carrinho.length !== 0){
