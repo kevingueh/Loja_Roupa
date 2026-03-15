@@ -120,9 +120,10 @@ calcularTotal();
 
 }
 let removerItem = (id) => {
-    carrinho = carrinho.filter((x) => x.id !== id);
+    console.log()
+    carrinho = carrinho.filter((item) => item.id !== id);
     atualizarIconeCarrinho();
-    gerarItensCarrinho();
+    geraItensCarrinho();
     calcularTotal();
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
 };
